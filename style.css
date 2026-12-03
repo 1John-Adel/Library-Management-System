@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    color: #111827;
+    background: #fff
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    border-bottom: 1px solid #E5E7EB
+}
+
+header b {
+    font-size: 20px
+}
+
+nav a {
+    margin-left: 20px;
+    color: #111827;
+    text-decoration: none
+}
+
+nav a:hover {
+    color: #2563EB
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 16px
+}
+
+h1 {
+    margin: 0 0 8px
+}
+
+.card {
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px
+}
+
+.hero {
+    text-align: center;
+    background: #F9FAFB;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 40px 16px
+}
+
+input, select {
+    padding: 8px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    font: inherit
+}
+
+input:focus, select:focus {
+    outline: 1px solid #2563EB;
+    border-color: #2563EB
+}
+
+button, .btn {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 4px;
+    background: #2563EB;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block
+}
+
+button:hover, .btn:hover {
+    background: #1D4ED8
+}
+
+.danger {
+    background: #DC2626
+}
+
+.danger:hover {
+    background: #B91C1C
+}
+
+.light {
+    background: #fff;
+    color: #111827;
+    border: 1px solid #D1D5DB
+}
+
+.light:hover {
+    background: #F9FAFB
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #E5E7EB;
+    margin-bottom: 24px
+}
+
+th {
+    background: #F9FAFB;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #4B5563
+}
+
+th, td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #E5E7EB
+}
+
+.badge {
+    padding: 2px 8px;
+    border: 1px solid;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase
+}
+
+.ok {
+    background: #DCFCE7;
+    border-color: #86EFAC;
+    color: #16A34A
+}
+
+.bad {
+    background: #FEE2E2;
+    border-color: #FCA5A5;
+    color: #DC2626
+}
+
+.wait {
+    background: #FEF3C7;
+    border-color: #FCD34D;
+    color: #D97706
+}
+
+small {
+    color: #4B5563;
+    text-transform: uppercase;
+    font-weight: 600
+}

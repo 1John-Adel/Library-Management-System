@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Library System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header><b>Library System</b>
+    <nav id="nav"></nav>
+  </header>
+  <div class="hero">
+    <h1>Library Management System</h1>
+    <p>Search books, check availability and borrow them.</p>
+    <a class="btn" href="catalog.html">Browse Catalog</a>
+  </div>
+  <main>
+    <div id="auth" class="grid">
+      <div class="card">
+        <h2>Register</h2>
+        <p><input id="rName" placeholder="Name"></p>
+        <p><input id="rEmail" placeholder="Email"></p>
+        <p><input id="rPass" type="password" placeholder="Password"></p>
+        <button onclick="register()">Create Account</button>
+      </div>
+      <div class="card">
+        <h2>Login</h2>
+        <p><input id="lEmail" placeholder="Email"></p>
+        <p><input id="lPass" type="password" placeholder="Password"></p>
+        <button onclick="login()">Login</button>
+      </div>
+    </div>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    if (load('user') != null) {
+      document.getElementById('auth').style.display = 'none';
+    }
+
+    function register() {
+      var name = document.getElementById('rName').value;
+      var email = document.getElementById('rEmail').value;
+      var password = document.getElementById('rPass').value;
+      if (name == '' || email == '' || password == '') {
+        alert('Fill all fields');
+        return;
+      }
+      var members = load('members');
+      for (var i = 0; i < members.length; i++) {
+        if (members[i].email == email) {
+          alert('Email already used');
+          return;
+        }
+      }
+      members.push({ id: Date.now(), name: name, email: email, password: password, role: 'member' });
+      save('members', members);
+      alert('Account created, you can login now');
+    }
+
+    function login() {
+      var email = document.getElementById('lEmail').value;
+      var password = document.getElementById('lPass').value;
+      var members = load('members');
+      for (var i = 0; i < members.length; i++) {
+        if (members[i].email == email && members[i].password == password) {
+          save('user', members[i]);
+          if (members[i].role == 'member') {
+            location = 'member.html';
+          } else {
+            location = 'librarian.html';
+          }
+          return;
+        }
+      }
+      alert('Wrong email or password');
+    }
+  </script>
+</body>
+
+</html>

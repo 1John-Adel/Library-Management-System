@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Book Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header><b>Library System</b>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <div class="card" id="info"></div>
+    <button onclick="requestBorrow()">Request Borrow</button>
+    <a class="btn light" href="catalog.html">Back to Catalog</a>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    var book = find('books', load('bookId'));
+    var available = availableCount(book.id);
+    var badge = '<span class="badge bad">Borrowed</span>';
+    if (available > 0) {
+      badge = '<span class="badge ok">Available</span>';
+    }
+    document.getElementById('info').innerHTML = '<small>' + book.category + '</small><h1>' + book.title + '</h1><p>by ' + book.author + '</p>' +
+      '<p>Copies: ' + available + ' available of ' + totalCount(book.id) + ' ' + badge + '</p>';
+
+    function requestBorrow() {
+      var user = load('user');
+      if (user == null || user.role != 'member') {
+        alert('Login as a member first');
+        return;
+      }
+      if (available == 0) {
+        alert('No copies available');
+        return;
+      }
+      var loans = load('loans');
+      for (var i = 0; i < loans.length; i++) {
+        if (loans[i].memberId == user.id && loans[i].bookId == book.id && (loans[i].status == 'pending' || loans[i].status == 'active')) {
+          alert('You already requested or borrowed this book');
+          return;
+        }
+      }
+      loans.push({ id: Date.now(), memberId: user.id, bookId: book.id, copyId: null, status: 'pending', requestDate: dayFromNow(0) });
+      save('loans', loans);
+      alert('Request sent to the librarian');
+    }
+  </script>
+</body>
+
+</html>

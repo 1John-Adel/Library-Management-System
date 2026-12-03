@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Member Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header><b>Library System</b>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <h1>Member Dashboard</h1>
+    <h2>Current Loans</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Borrow Date</th>
+          <th>Due Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    checkRole('member');
+    var user = load('user');
+    var loans = load('loans');
+    var html = '';
+    for (var i = 0; i < loans.length; i++) {
+      var loan = loans[i];
+      if (loan.memberId == user.id && (loan.status == 'pending' || loan.status == 'active')) {
+        var status = '<span class="badge wait">Pending</span>';
+        var borrowDate = '-';
+        var dueDate = '-';
+        if (loan.status == 'active') {
+          borrowDate = loan.borrowDate;
+          dueDate = loan.dueDate;
+          status = '<span class="badge ok">On time</span>';
+          if (lateDays(loan) > 0) {
+            status = '<span class="badge bad">Overdue ' + lateDays(loan) + ' days</span>';
+          }
+        }
+        html += '<tr><td>' + bookTitle(loan.bookId) + '</td><td>' + borrowDate + '</td><td>' + dueDate + '</td><td>' + status + '</td></tr>';
+      }
+    }
+    if (html == '') {
+      html = '<tr><td colspan="4">No current loans</td></tr>';
+    }
+    document.getElementById('rows').innerHTML = html;
+  </script>
+</body>
+
+</html>

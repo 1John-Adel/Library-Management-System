@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Borrowing History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header><b>Library System</b>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <h1>Borrowing History</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Borrow Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="loans"></tbody>
+    </table>
+    <h2>Fines</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="fines"></tbody>
+    </table>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    checkRole('member');
+    var user = load('user');
+
+    var loans = load('loans');
+    var html = '';
+    for (var i = 0; i < loans.length; i++) {
+      var loan = loans[i];
+      if (loan.memberId == user.id) {
+        html += '<tr><td>' + bookTitle(loan.bookId) + '</td><td>' + (loan.borrowDate || '-') + '</td><td>' + (loan.dueDate || '-') + '</td><td>' + (loan.returnDate || '-') + '</td><td>' + loan.status + '</td></tr>';
+      }
+    }
+    if (html == '') {
+      html = '<tr><td colspan="5">No history</td></tr>';
+    }
+    document.getElementById('loans').innerHTML = html;
+
+    var fines = load('fines');
+    html = '';
+    for (var i = 0; i < fines.length; i++) {
+      var fine = fines[i];
+      if (fine.memberId == user.id) {
+        var badge = '<span class="badge bad">unpaid</span>';
+        if (fine.status == 'paid') {
+          badge = '<span class="badge ok">paid</span>';
+        }
+        html += '<tr><td>' + bookTitle(find('loans', fine.loanId).bookId) + '</td><td>' + fine.amount + ' EGP</td><td>' + badge + '</td></tr>';
+      }
+    }
+    if (html == '') {
+      html = '<tr><td colspan="3">No fines</td></tr>';
+    }
+    document.getElementById('fines').innerHTML = html;
+  </script>
+</body>
+
+</html>

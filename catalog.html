@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Catalog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header><b>Library System</b>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <h1>Book Catalog</h1>
+    <div class="row">
+      <input id="q" placeholder="Search by title or author" size="35" oninput="show()">
+      <select id="cat" onchange="show()">
+        <option value="">All Categories</option>
+        <option>Computer Science</option>
+        <option>Fiction</option>
+        <option>Science</option>
+      </select>
+    </div>
+    <div id="list" class="grid"></div>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    function show() {
+      var text = document.getElementById('q').value.toLowerCase();
+      var category = document.getElementById('cat').value;
+      var books = load('books');
+      var html = '';
+      for (var i = 0; i < books.length; i++) {
+        var book = books[i];
+        var words = (book.title + ' ' + book.author).toLowerCase();
+        if (words.indexOf(text) != -1 && (category == '' || book.category == category)) {
+          var badge = '<span class="badge bad">Borrowed</span>';
+          if (availableCount(book.id) > 0) {
+            badge = '<span class="badge ok">Available</span>';
+          }
+          html += '<div class="card"><small>' + book.category + '</small><h3>' + book.title + '</h3><p>by ' + book.author + '</p>' +
+            badge + ' <button onclick="openBook(' + book.id + ')">View Details</button></div>';
+        }
+      }
+      if (html == '') {
+        html = 'No books found';
+      }
+      document.getElementById('list').innerHTML = html;
+    }
+
+    function openBook(id) {
+      save('bookId', id);
+      location = 'book.html';
+    }
+
+    show();
+  </script>
+</body>
+
+</html>

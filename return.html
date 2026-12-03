@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Return Book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header><b>Library System</b>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <h1>Return Book</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th>Book</th>
+          <th>Due Date</th>
+          <th>Late Fine</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="loans"></tbody>
+    </table>
+    <h2>Fines</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th>Book</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="fines"></tbody>
+    </table>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    checkRole('librarian');
+
+    function show() {
+      var loans = load('loans');
+      var html = '';
+      for (var i = 0; i < loans.length; i++) {
+        var loan = loans[i];
+        if (loan.status == 'active') {
+          html += '<tr><td>' + find('members', loan.memberId).name + '</td><td>' + bookTitle(loan.bookId) + '</td><td>' + loan.dueDate + '</td>' +
+            '<td>' + lateDays(loan) * FINE_PER_DAY + ' EGP</td><td><button onclick="giveBack(' + loan.id + ')">Record Return</button></td></tr>';
+        }
+      }
+      if (html == '') {
+        html = '<tr><td colspan="5">No active loans</td></tr>';
+      }
+      document.getElementById('loans').innerHTML = html;
+
+      var fines = load('fines');
+      html = '';
+      for (var i = 0; i < fines.length; i++) {
+        var fine = fines[i];
+        var badge = '<span class="badge bad">unpaid</span>';
+        var button = '<button onclick="settle(' + fine.id + ')">Settle Fine</button>';
+        if (fine.status == 'paid') {
+          badge = '<span class="badge ok">paid</span>';
+          button = '';
+        }
+        html += '<tr><td>' + find('members', fine.memberId).name + '</td><td>' + bookTitle(find('loans', fine.loanId).bookId) + '</td><td>' + fine.amount + ' EGP</td><td>' + badge + '</td><td>' + button + '</td></tr>';
+      }
+      if (html == '') {
+        html = '<tr><td colspan="5">No fines</td></tr>';
+      }
+      document.getElementById('fines').innerHTML = html;
+    }
+
+    function giveBack(id) {
+      var loans = load('loans');
+      var copies = load('copies');
+      var fines = load('fines');
+      for (var i = 0; i < loans.length; i++) {
+        if (loans[i].id == id) {
+          var loan = loans[i];
+          var days = lateDays(loan);
+          loan.status = 'returned';
+          loan.returnDate = dayFromNow(0);
+          for (var j = 0; j < copies.length; j++) {
+            if (copies[j].id == loan.copyId) {
+              copies[j].status = 'available';
+            }
+          }
+          if (days > 0) {
+            fines.push({ id: Date.now(), loanId: loan.id, memberId: loan.memberId, amount: days * FINE_PER_DAY, status: 'unpaid' });
+          }
+        }
+      }
+      save('loans', loans);
+      save('copies', copies);
+      save('fines', fines);
+      show();
+    }
+
+    function settle(id) {
+      var fines = load('fines');
+      for (var i = 0; i < fines.length; i++) {
+        if (fines[i].id == id) {
+          fines[i].status = 'paid';
+        }
+      }
+      save('fines', fines);
+      show();
+    }
+
+    show();
+  </script>
+</body>
+
+</html>
